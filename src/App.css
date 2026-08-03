@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
 * {
   box-sizing: border-box;
 }
@@ -6,18 +8,19 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
+  padding: 0;
+  background-color: #000;
+}
+
+body {
   min-width: 320px;
-  background: #080705;
-  font-family: "Manrope", sans-serif;
-}
-
-button,
-a {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
+  overflow-x: hidden;
+  background-color: #000;
+  font-family: "Tajawal", sans-serif;
 }
