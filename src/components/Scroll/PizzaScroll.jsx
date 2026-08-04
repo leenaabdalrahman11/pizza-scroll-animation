@@ -270,7 +270,7 @@ export default function PizzaScroll() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="pizza-section" dir="rtl">
+      <section ref={sectionRef} className="pizza-section">
       <canvas ref={canvasRef} />
 
       <div ref={introTextRef} className="intro-text">

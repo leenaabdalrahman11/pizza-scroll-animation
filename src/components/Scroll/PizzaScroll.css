@@ -21,15 +21,18 @@
 
 .intro-text {
   position: absolute;
-  top: 12%;
-  left: 7%;
-  z-index: 3;
 
-  width: min(520px, 42%);
+  top: 50%;
+  left: 7%;
+
+  transform: translateY(-50%);
+
+  z-index: 3;
+  width: min(520px,42%);
 
   direction: rtl;
   text-align: right;
-  color: #fff;
+  color:white;
 }
 
 .text-group {
