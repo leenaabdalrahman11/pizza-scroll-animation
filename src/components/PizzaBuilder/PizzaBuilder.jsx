@@ -15,6 +15,7 @@ export default function PizzaBuilder() {
   const pizzaTimelineRef = useRef(null);
   const pizzaMenuRef = useRef(null);
   const pepperoniReverseRef = useRef(false);
+  const doughInfoRef = useRef(null);
   const pizzaRef = useRef({
     frame: 0
   });
@@ -188,6 +189,11 @@ export default function PizzaBuilder() {
         x: 0,
         y: 0,
       });
+gsap.set(doughInfoRef.current,{
+  autoAlpha:1,
+  x:0
+});
+
       const rightText = firstGroupRef.current.querySelector(
         ".pizza-info--right-top"
       );
@@ -290,8 +296,6 @@ export default function PizzaBuilder() {
         0
       );
 
-
-
       timeline.to(
         introText,
         {
@@ -303,7 +307,16 @@ export default function PizzaBuilder() {
         },
         3
       );
-
+timeline.to(
+  doughInfoRef.current,
+  {
+    autoAlpha:0,
+    x:-80,
+    duration:1,
+    ease:"power2.inOut"
+  },
+  3
+);
 
       timeline.to(
         firstGroupItems,
@@ -398,7 +411,9 @@ export default function PizzaBuilder() {
       <canvas ref={canvasRef} />
 
       <div ref={introTextRef} className="intro-text">
-        <span className="pizza-label">الخطوة الأولى</span>
+        <span className="pizza-label">
+          الخطوة الأولى
+        </span>
 
         <h1>
           نبدأ من
@@ -407,12 +422,31 @@ export default function PizzaBuilder() {
         </h1>
 
         <p>
-          عجينة يومية بملمس ناعم تُفرد بعناية لتصبح أساس بيتزا مثالية.
+          عجينة يومية بملمس ناعم تُفرد بعناية
+          لتصبح أساس بيتزا مثالية.
         </p>
 
-        <button type="button" className="pizza-button">
+        <button className="pizza-button">
           اختر بيتزتك
         </button>
+      </div>
+
+      <div ref={doughInfoRef} className="dough-info">
+        <span className="pizza-label">
+          صناعة يومية
+        </span>
+
+        <h2>
+          عجينة تُحضّر
+          <br />
+          بكل عناية
+        </h2>
+
+        <p>
+          نبدأ بعجينة طازجة
+          تُجهّز لتمنح البيتزا قوامها المثالي.
+        </p>
+
       </div>
 
 
