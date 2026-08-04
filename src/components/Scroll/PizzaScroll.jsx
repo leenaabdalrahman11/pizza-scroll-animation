@@ -20,16 +20,16 @@ export default function PizzaScroll() {
 
     const introText = introTextRef.current;
 
-const firstGroupLeft = firstGroupRef.current.querySelector(
-  ".pizza-info--left-middle"
-);
+    const firstGroupLeft = firstGroupRef.current.querySelector(
+      ".pizza-info--left-middle"
+    );
 
-const firstGroupRight = firstGroupRef.current.querySelectorAll(
-  ".pizza-info--right-top, .pizza-info--right-bottom"
-);
+    const firstGroupRight = firstGroupRef.current.querySelectorAll(
+      ".pizza-info--right-top, .pizza-info--right-bottom"
+    );
 
-const firstGroupItems =
-  firstGroupRef.current.querySelectorAll(".pizza-info");
+    const firstGroupItems =
+      firstGroupRef.current.querySelectorAll(".pizza-info");
     const secondGroupItems =
       secondGroupRef.current.querySelectorAll(".pizza-info");
 
@@ -123,17 +123,17 @@ const firstGroupItems =
         y: 0,
       });
 
-gsap.set(firstGroupLeft, {
-  autoAlpha: 0,
-  x: -80,
-  y: 0,
-});
+      gsap.set(firstGroupLeft, {
+        autoAlpha: 0,
+        x: -80,
+        y: 0,
+      });
 
-gsap.set(firstGroupRight, {
-  autoAlpha: 0,
-  x: 80,
-  y: 20,
-});
+      gsap.set(firstGroupRight, {
+        autoAlpha: 0,
+        x: 80,
+        y: 20,
+      });
 
       gsap.set(secondGroupItems, {
         autoAlpha: 0,
@@ -178,90 +178,90 @@ gsap.set(firstGroupRight, {
         2
       );
 
-timeline.to(
-  firstGroupLeft,
-  {
-    autoAlpha: 1,
-    x: 0,
-    y: 0,
-    duration: 1.2,
-    ease: "power2.out",
-  },
-  5
-);
+      timeline.to(
+        firstGroupLeft,
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          duration: 1.2,
+          ease: "power2.out",
+        },
+        5
+      );
 
-timeline.to(
-  firstGroupRight,
-  {
-    autoAlpha: 1,
-    x: 0,
-    y: 0,
-    duration: 1.2,
-    stagger: 0.35,
-    ease: "power2.out",
-  },
-  6.3
-);
-timeline.to(
-  introText,
-  {
-    autoAlpha: 0,
-    x: -120,
-    y: -20,
-    duration: 1.2,
-    ease: "power2.inOut",
-  },
-  2.5
-);
+      timeline.to(
+        firstGroupRight,
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          duration: 1.2,
+          stagger: 0.35,
+          ease: "power2.out",
+        },
+        6.3
+      );
+      timeline.to(
+        introText,
+        {
+          autoAlpha: 0,
+          x: -120,
+          y: -20,
+          duration: 1.2,
+          ease: "power2.inOut",
+        },
+        2.5
+      );
 
-timeline.to(
-  firstGroupLeft,
-  {
-    autoAlpha: 1,
-    x: 0,
-    y: 0,
-    duration: 1.2,
-    ease: "power2.out",
-  },
-  5
-);
+      timeline.to(
+        firstGroupLeft,
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          duration: 1.2,
+          ease: "power2.out",
+        },
+        5
+      );
 
-timeline.to(
-  firstGroupRight,
-  {
-    autoAlpha: 1,
-    x: 0,
-    y: 0,
-    duration: 1.2,
-    stagger: 0.35,
-    ease: "power2.out",
-  },
-  6.3
-);
+      timeline.to(
+        firstGroupRight,
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          duration: 1.2,
+          stagger: 0.35,
+          ease: "power2.out",
+        },
+        6.3
+      );
 
-timeline.to(
-  firstGroupItems,
-  {
-    autoAlpha: 0,
-    y: -40,
-    duration: 1.2,
-    stagger: 0.08,
-    ease: "power2.inOut",
-  },
-  10
-);
+      timeline.to(
+        firstGroupItems,
+        {
+          autoAlpha: 0,
+          y: -40,
+          duration: 1.2,
+          stagger: 0.08,
+          ease: "power2.inOut",
+        },
+        10
+      );
 
-timeline.to(
-  secondGroupItems,
-  {
-    autoAlpha: 1,
-    y: 0,
-    duration: 1.2,
-    stagger: 0.18,
-    ease: "power2.out",
-  },
-  11.2
-);
+      timeline.to(
+        secondGroupItems,
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1.2,
+          stagger: 0.18,
+          ease: "power2.out",
+        },
+        11.2
+      );
     });
     return () => {
       window.removeEventListener("resize", resizeCanvas);

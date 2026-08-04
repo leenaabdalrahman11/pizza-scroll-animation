@@ -40,40 +40,40 @@ const PizzaSizes = () => {
 
         const sizeData = {
 
-            small:{
-                label:"CHOOSE YOUR SIZE",
-                title:"اختر حجم\nبيتزتك",
-                desc:"بيتزا خفيفة ومثالية لشخص واحد",
-                name:"Small",
-                cm:"20 cm",
-                price:"25 ₪"
+            small: {
+                label: "CHOOSE YOUR SIZE",
+                title: "اختر حجم\nبيتزتك",
+                desc: "بيتزا خفيفة ومثالية لشخص واحد",
+                name: "Small",
+                cm: "20 cm",
+                price: "25 ₪"
             },
 
 
-            medium:{
-                label:"PERFECT BALANCE",
-                title:"الحجم المتوسط\nللمشاركة",
-                desc:"اختيار مثالي لعائلة صغيرة بطعم غني",
-                name:"Medium",
-                cm:"30 cm",
-                price:"40 ₪"
+            medium: {
+                label: "PERFECT BALANCE",
+                title: "الحجم المتوسط\nللمشاركة",
+                desc: "اختيار مثالي لعائلة صغيرة بطعم غني",
+                name: "Medium",
+                cm: "30 cm",
+                price: "40 ₪"
             },
 
 
-            large:{
-                label:"SHARE THE MOMENT",
-                title:"الحجم الكبير\nللحظات الكبيرة",
-                desc:"بيتزا تكفي الجميع مع نكهة لا تنسى",
-                name:"Large",
-                cm:"40 cm",
-                price:"60 ₪"
+            large: {
+                label: "SHARE THE MOMENT",
+                title: "الحجم الكبير\nللحظات الكبيرة",
+                desc: "بيتزا تكفي الجميع مع نكهة لا تنسى",
+                name: "Large",
+                cm: "40 cm",
+                price: "60 ₪"
             }
 
         };
 
 
 
-        const updateText = (data)=>{
+        const updateText = (data) => {
 
 
             gsap.to(
@@ -86,21 +86,21 @@ const PizzaSizes = () => {
                     price
                 ],
                 {
-                    opacity:0,
-                    y:-20,
-                    duration:0.25,
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.25,
 
-                    onComplete:()=>{
+                    onComplete: () => {
 
 
                         label.textContent = data.label;
 
 
                         title.innerHTML =
-                        data.title.replace(
-                            "\n",
-                            "<br/>"
-                        );
+                            data.title.replace(
+                                "\n",
+                                "<br/>"
+                            );
 
 
                         desc.textContent = data.desc;
@@ -124,10 +124,10 @@ const PizzaSizes = () => {
                                 price
                             ],
                             {
-                                opacity:1,
-                                y:0,
-                                duration:0.5,
-                                ease:"power2.out"
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.5,
+                                ease: "power2.out"
                             }
                         );
 
@@ -143,7 +143,7 @@ const PizzaSizes = () => {
 
 
 
-        const ctx = gsap.context(()=>{
+        const ctx = gsap.context(() => {
 
 
             gsap.set(
@@ -152,9 +152,9 @@ const PizzaSizes = () => {
                     largeRef.current
                 ],
                 {
-                    opacity:0,
-                    scale:0.7,
-                    x:80
+                    opacity: 0,
+                    scale: 0.7,
+                    x: 80
                 }
             );
 
@@ -163,132 +163,123 @@ const PizzaSizes = () => {
 
             const tl = gsap.timeline({
 
-                scrollTrigger:{
+                scrollTrigger: {
 
-                    trigger:sectionRef.current,
+                    trigger: sectionRef.current,
 
-                    start:"top top",
+                    start: "top top",
 
-                    end:"+=3500",
+                    end: "+=3500",
 
-                    scrub:1,
+                    scrub: 1,
 
-                    pin:true,
+                    pin: true,
 
                 }
 
             });
 
-
-
-
-
             tl.to(
                 smallRef.current,
                 {
-                    opacity:0,
-                    scale:0.7,
-                    x:-80,
-                    duration:1,
-                    ease:"power2.inOut"
+                    opacity: 0,
+                    scale: 0.7,
+                    x: -80,
+                    duration: 1,
+                    ease: "power2.inOut"
                 }
             )
 
+                .to({}, {
+
+                    duration: 0.1,
+
+                    onStart: () => {
+
+                        updateText(sizeData.medium);
+
+                    },
 
 
-            .to({},{
+                    onReverseComplete: () => {
 
-                duration:0.1,
+                        updateText(sizeData.small);
 
-                onStart:()=>{
+                    }
 
-                    updateText(sizeData.medium);
-
-                },
-
-
-                onReverseComplete:()=>{
-
-                    updateText(sizeData.small);
-
-                }
-
-            })
-
-
-
-            .to(
-                mediumRef.current,
-                {
-                    opacity:1,
-                    scale:1,
-                    x:0,
-                    duration:1,
-                    ease:"power2.out"
-                }
-            )
+                })
 
 
 
-            .to(
-                mediumRef.current,
-                {
-                    opacity:0,
-                    scale:0.7,
-                    x:-80,
-                    duration:1,
-                    ease:"power2.inOut"
-                }
-            )
+                .to(
+                    mediumRef.current,
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        x: 0,
+                        duration: 1,
+                        ease: "power2.out"
+                    }
+                )
 
 
 
-            .to({},{
-
-                duration:0.1,
-
-                onStart:()=>{
-
-                    updateText(sizeData.large);
-
-                },
-
-
-                onReverseComplete:()=>{
-
-                    updateText(sizeData.medium);
-
-                }
-
-            })
+                .to(
+                    mediumRef.current,
+                    {
+                        opacity: 0,
+                        scale: 0.7,
+                        x: -80,
+                        duration: 1,
+                        ease: "power2.inOut"
+                    }
+                )
 
 
 
-            .to(
-                largeRef.current,
-                {
-                    opacity:1,
-                    scale:1,
-                    x:0,
-                    duration:1,
-                    ease:"power2.out"
-                }
-            );
+                .to({}, {
+
+                    duration: 0.1,
+
+                    onStart: () => {
+
+                        updateText(sizeData.large);
+
+                    },
+
+
+                    onReverseComplete: () => {
+
+                        updateText(sizeData.medium);
+
+                    }
+
+                })
 
 
 
-        },sectionRef);
+                .to(
+                    largeRef.current,
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        x: 0,
+                        duration: 1,
+                        ease: "power2.out"
+                    }
+                );
 
 
 
-        return ()=>ctx.revert();
+        }, sectionRef);
 
 
 
-    },[]);
+        return () => ctx.revert();
 
 
 
+    }, []);
 
     return (
 
@@ -314,7 +305,7 @@ const PizzaSizes = () => {
 
                     <h1 ref={titleRef}>
                         اختر حجم
-                        <br/>
+                        <br />
                         بيتزتك
                     </h1>
 
