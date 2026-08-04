@@ -8,8 +8,182 @@
 }
 
 .pizza-section canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
   display: block;
   width: 100%;
   height: 100%;
+
   background-color: #000;
+}
+
+.intro-text {
+  position: absolute;
+  top: 12%;
+  left: 7%;
+  z-index: 3;
+
+  width: min(520px, 42%);
+
+  direction: rtl;
+  text-align: right;
+  color: #fff;
+}
+
+.text-group {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.pizza-info {
+  position: absolute;
+  width: min(360px, 30vw);
+
+  direction: rtl;
+  text-align: right;
+  color: #fff;
+}
+
+.pizza-info--right-top {
+  top: 10%;
+  right: 6%;
+}
+
+.pizza-info--right-bottom {
+  right: 6%;
+  bottom: 10%;
+}
+
+.pizza-info--left-middle {
+  top: 38%;
+  left: 6%;
+
+  width: min(470px, 38vw);
+}
+
+.intro-text h1,
+.pizza-info h2 {
+  margin: 0;
+
+  font-family: "Alexandria", sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.intro-text h1 {
+  font-size: clamp(44px, 5.5vw, 82px);
+}
+
+.pizza-info h2 {
+  font-size: clamp(26px, 2.8vw, 44px);
+}
+
+.pizza-label {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #f7a21b;
+
+  font-family: "Tajawal", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.intro-text p,
+.pizza-info p {
+  max-width: 420px;
+  margin: 18px 0 0;
+
+  color: #c7c7c7;
+
+  font-family: "Tajawal", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.intro-text p {
+  margin-bottom: 28px;
+}
+
+.pizza-button {
+  margin-top: 24px;
+  padding: 14px 30px;
+
+  border: 1px solid #f7a21b;
+  border-radius: 999px;
+
+  background-color: #f7a21b;
+  color: #111;
+
+  font-family: "Tajawal", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+
+  pointer-events: auto;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.intro-text .pizza-button {
+  margin-top: 0;
+}
+
+.pizza-button:hover {
+  transform: translateY(-3px);
+  background-color: #ffb43b;
+}
+
+@media (max-width: 768px) {
+  .intro-text {
+    top: auto;
+    bottom: 7%;
+    left: 5%;
+
+    width: 90%;
+    transform: none;
+  }
+
+  .intro-text h1 {
+    font-size: clamp(36px, 10vw, 55px);
+  }
+
+  .pizza-info {
+    width: 43%;
+  }
+
+  .pizza-info--right-top {
+    top: 7%;
+    right: 5%;
+  }
+
+  .pizza-info--right-bottom {
+    right: 5%;
+    bottom: 7%;
+  }
+
+  .pizza-info--left-middle {
+    top: 39%;
+    left: 5%;
+    width: 43%;
+  }
+
+  .pizza-info h2 {
+    font-size: clamp(20px, 5vw, 30px);
+  }
+
+  .pizza-info p {
+    display: none;
+  }
+
+  .pizza-label {
+    font-size: 14px;
+  }
 }

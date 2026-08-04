@@ -1,0 +1,168 @@
+.pizza-sizes {
+
+  height: 100vh;
+  background: #000;
+
+  overflow: hidden;
+
+}
+
+
+.size-wrapper {
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 8%;
+
+}
+
+
+
+.size-text {
+
+  width: 35%;
+
+  direction: rtl;
+
+  text-align: right;
+
+  color: white;
+
+}
+
+
+.size-text span {
+
+  color: #f7a21b;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+}
+
+
+.size-text h1 {
+
+  font-family: "Alexandria", sans-serif;
+
+  font-size: clamp(50px, 5vw, 90px);
+
+  line-height: 1.2;
+
+  margin: 20px 0;
+
+}
+
+
+.size-text p {
+
+  color: #aaa;
+
+  font-family: "Tajawal", sans-serif;
+
+  font-size: 20px;
+
+  line-height: 1.8;
+
+}
+
+
+
+.size-price {
+
+  margin-top: 40px;
+
+}
+
+
+.size-price h3 {
+
+  font-size: 40px;
+
+  margin: 0;
+
+  font-family: "Alexandria";
+
+}
+
+
+.size-price p {
+
+  margin: 5px 0;
+
+}
+
+
+.size-price strong {
+
+  font-size: 45px;
+
+  color: #f7a21b;
+
+}
+
+
+
+
+.pizza-display {
+
+  position: relative;
+
+  width: 60%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+
+
+.pizza-size-item {
+
+  position: absolute;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+
+
+.pizza-size-item img {
+
+  width: min(55vw, 850px);
+
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 30px 50px rgba(0, 0, 0, .8));
+
+
+  -webkit-mask-image: radial-gradient(ellipse at center,
+      black 55%,
+      transparent 70%);
+
+  mask-image: radial-gradient(ellipse at center,
+      black 55%,
+      transparent 70%);
+
+}
