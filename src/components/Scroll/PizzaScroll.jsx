@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./pizzaScroll.css";
+import "./PizzaScroll.css";
 import { useLayoutEffect, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
