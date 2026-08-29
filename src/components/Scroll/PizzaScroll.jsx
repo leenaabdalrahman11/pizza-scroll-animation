@@ -1,8 +1,7 @@
-import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./pizzaScroll.css";
-
+import { useLayoutEffect, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function PizzaScroll() {
@@ -13,7 +12,7 @@ export default function PizzaScroll() {
   const firstGroupRef = useRef(null);
   const secondGroupRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -45,45 +44,85 @@ export default function PizzaScroll() {
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
+let displayWidth = 0;
+let displayHeight = 0;
+let resizeFrame;
 
-    function resizeCanvas() {
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+function resizeCanvas() {
+  cancelAnimationFrame(resizeFrame);
 
-      const width = section.clientWidth;
-      const height = section.clientHeight;
+  resizeFrame = requestAnimationFrame(() => {
+    const rect = section.getBoundingClientRect();
 
-      canvas.width = width * pixelRatio;
-      canvas.height = height * pixelRatio;
+    displayWidth = Math.round(rect.width);
+    displayHeight = Math.round(rect.height);
 
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+    if (!displayWidth || !displayHeight) return;
 
-      render();
-    }
+    const pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    );
 
-    function drawImageCover(img) {
-      const canvasWidth = canvas.width;
-      const canvasHeight = canvas.height;
+    canvas.width = Math.round(displayWidth * pixelRatio);
+    canvas.height = Math.round(displayHeight * pixelRatio);
 
-      const imageWidth = img.naturalWidth;
-      const imageHeight = img.naturalHeight;
+    canvas.style.width = `${displayWidth}px`;
+    canvas.style.height = `${displayHeight}px`;
 
-      const scale = Math.max(
-        canvasWidth / imageWidth,
-        canvasHeight / imageHeight
-      );
+    ctx.setTransform(
+      pixelRatio,
+      0,
+      0,
+      pixelRatio,
+      0,
+      0
+    );
 
-      const drawWidth = imageWidth * scale;
-      const drawHeight = imageHeight * scale;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
-      const x = (canvasWidth - drawWidth) / 2;
-      const y = (canvasHeight - drawHeight) / 2;
+    render();
+  });
+}
 
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+function drawImageCover(img) {
+  if (!displayWidth || !displayHeight) return;
 
-      ctx.drawImage(img, x, y, drawWidth, drawHeight);
-    }
+  const imageWidth = img.naturalWidth;
+  const imageHeight = img.naturalHeight;
+
+const isMobile = window.innerWidth <= 768;
+
+const scale = isMobile
+  ? Math.min(
+      displayWidth / imageWidth,
+      displayHeight / imageHeight
+    )
+  : Math.max(
+      displayWidth / imageWidth,
+      displayHeight / imageHeight
+    );
+
+  const drawWidth = imageWidth * scale;
+  const drawHeight = imageHeight * scale;
+
+  const x = (displayWidth - drawWidth) / 2;
+  const y = (displayHeight - drawHeight) / 2;
+
+  ctx.clearRect(0, 0, displayWidth, displayHeight);
+
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, displayWidth, displayHeight);
+
+  ctx.drawImage(
+    img,
+    x,
+    y,
+    drawWidth,
+    drawHeight
+  );
+}
 
     function render() {
       const currentFrame = Math.round(pizza.frame);
@@ -97,24 +136,37 @@ export default function PizzaScroll() {
     }
 
     for (let i = frameStart; i <= frameEnd; i++) {
-      const img = new Image();
 
-      img.src = `/frames/pizza_${String(i).padStart(4, "0")}.webp`;
+      const img = new Image();
 
       const imageIndex = i - frameStart;
 
+      img.src = `/frames/pizza_${String(i).padStart(4, "0")}.webp`;
+
       img.onload = () => {
+
+        if (imageIndex === 0) {
+          resizeCanvas();
+          ScrollTrigger.refresh();
+        }
+
         if (imageIndex === Math.round(pizza.frame)) {
           render();
         }
+
       };
 
       images.push(img);
     }
 
-    resizeCanvas();
 
-    window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", resizeCanvas);
+
+const resizeObserver = new ResizeObserver(() => {
+  resizeCanvas();
+});
+
+resizeObserver.observe(section);
 
     const gsapContext = gsap.context(() => {
       gsap.set(introText, {
@@ -139,18 +191,49 @@ export default function PizzaScroll() {
         autoAlpha: 0,
         y: 50,
       });
+      
+      const setFinalState = () => {
+        pizza.frame = frameCount - 1;
+        render();
 
+        gsap.set(introText, {
+          autoAlpha: 0,
+          x: -120,
+          y: -20,
+        });
+
+        gsap.set(firstGroupItems, {
+          autoAlpha: 0,
+          y: -40,
+        });
+
+        gsap.set(secondGroupItems, {
+          autoAlpha: 1,
+          y: 0,
+        });
+      };
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=5500",
-          scrub: 1,
+          end: "+=4000",
+          scrub: true,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+
+          onLeave: (self) => {
+            self.animation.progress(1);
+            setFinalState();
+          },
+
+          onEnterBack: (self) => {
+            self.animation.progress(1);
+            setFinalState();
+          },
         },
       });
+
 
       timeline.to(
         pizza,
@@ -175,43 +258,7 @@ export default function PizzaScroll() {
           duration: 1.2,
           ease: "power2.inOut",
         },
-        2
-      );
-
-      timeline.to(
-        firstGroupLeft,
-        {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          duration: 1.2,
-          ease: "power2.out",
-        },
-        5
-      );
-
-      timeline.to(
-        firstGroupRight,
-        {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          duration: 1.2,
-          stagger: 0.35,
-          ease: "power2.out",
-        },
-        6.3
-      );
-      timeline.to(
-        introText,
-        {
-          autoAlpha: 0,
-          x: -120,
-          y: -20,
-          duration: 1.2,
-          ease: "power2.inOut",
-        },
-        2.5
+        4
       );
 
       timeline.to(
@@ -262,15 +309,26 @@ export default function PizzaScroll() {
         },
         11.2
       );
+      ScrollTrigger.refresh();
+
+      timeline.progress(timeline.scrollTrigger.progress);
+
+      render();
+
+      gsap.set(section, {
+        visibility: "visible",
+      });
     });
-    return () => {
-      window.removeEventListener("resize", resizeCanvas);
-      gsapContext.revert();
-    };
+return () => {
+  window.removeEventListener("resize", resizeCanvas);
+  resizeObserver.disconnect();
+  cancelAnimationFrame(resizeFrame);
+  gsapContext.revert();
+};
   }, []);
 
   return (
-      <section ref={sectionRef} className="pizza-section">
+    <section ref={sectionRef} className="pizza-section">
       <canvas ref={canvasRef} />
 
       <div ref={introTextRef} className="intro-text">
