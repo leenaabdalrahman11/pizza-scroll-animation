@@ -1,31 +1,24 @@
-import React from 'react'
-import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
-import {
-  ContactShadows,
-  Environment,
-  PerspectiveCamera,
-} from "@react-three/drei";
+import React from "react";
+import "./navbar.css";
 
-import './navbar.css'
 export default function Navbar() {
   return (
-    <section className="navbar">
-          <nav className="navbar">
-        <a href="/" className="logo">
-          LUXORA
+    <header className="navbar">
+      <nav className="navbar__content" dir="rtl">
+        <a href="#home" className="logo">
+          PIZZA
         </a>
 
         <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#collection">Collection</a>
-          <a href="#about">About</a>
+          <a href="#home">الرئيسية</a>
+          <a href="#collection">قائمة الطعام</a>
+          <a href="#about">قصتنا</a>
         </div>
 
-        <button className="nav-button">
-          Explore
-        </button>
+        <a href="#collection" className="nav-button">
+          اطلب الآن
+        </a>
       </nav>
-      </section>
-  )
+    </header>
+  );
 }
